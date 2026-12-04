@@ -1,0 +1,64 @@
+{
+  "name": "Beyond the Clouds",
+  "tree": {
+    "$className": "DataModel",
+    "Workspace": {
+      "$className": "Workspace",
+      "$properties": {
+        "StreamingEnabled": true,
+        "StreamingMinRadius": 128,
+        "StreamingTargetRadius": 768,
+        "FallenPartsDestroyHeight": -120,
+        "Gravity": 170
+      },
+      "Terrain": {
+        "$className": "Terrain",
+        "$properties": {
+          "WaterColor": [0.18, 0.46, 0.45], "WaterTransparency": 0.33,
+          "WaterReflectance": 0.24, "WaterWaveSize": 0.14, "WaterWaveSpeed": 11
+        },
+        "HighCloud": {"$className": "Clouds", "$properties": {"Cover": 0.38, "Density": 0.22, "Color": [1, 0.95, 0.84]}}
+      }
+    },
+    "ReplicatedFirst": {"$className": "ReplicatedFirst", "$path": "src/first"},
+    "ReplicatedStorage": {
+      "$className": "ReplicatedStorage",
+      "Clouds": {"$path": "src/shared"},
+      "JourneyNetwork": {
+        "$className": "Folder",
+        "Action": {"$className": "RemoteEvent"},
+        "Update": {"$className": "RemoteEvent"}
+      }
+    },
+    "ServerScriptService": {"$className": "ServerScriptService", "Expedition": {"$path": "src/server"}},
+    "ServerStorage": {"$className": "ServerStorage", "Landscape": {"$path": "src/world"}},
+    "StarterPlayer": {
+      "$className": "StarterPlayer",
+      "$properties": {"CameraMinZoomDistance": 0.5, "CameraMaxZoomDistance": 55, "EnableMouseLockOption": false, "UserEmotesEnabled": true},
+      "StarterPlayerScripts": {"$className": "StarterPlayerScripts", "FieldGuide": {"$path": "src/client"}}
+    },
+    "StarterGui": {
+      "$className": "StarterGui",
+      "FieldJournal": {"$className": "ScreenGui", "$properties": {"ResetOnSpawn": false, "DisplayOrder": 8, "ZIndexBehavior": "Sibling"}}
+    },
+    "SoundService": {
+      "$className": "SoundService",
+      "Score": {"$className": "SoundGroup", "$properties": {"Volume": 0.65}},
+      "Landscape": {"$className": "SoundGroup", "$properties": {"Volume": 0.65}}
+    },
+    "Lighting": {
+      "$className": "Lighting",
+      "$properties": {
+        "ClockTime": 15.8, "GeographicLatitude": 34, "Brightness": 2.5, "GlobalShadows": true,
+        "LightingStyle": "Realistic",
+        "ShadowSoftness": 0.34, "Ambient": [0.29, 0.33, 0.37], "OutdoorAmbient": [0.51, 0.54, 0.53],
+        "EnvironmentDiffuseScale": 0.55, "EnvironmentSpecularScale": 0.65, "ExposureCompensation": 0.12
+      },
+      "Air": {"$className": "Atmosphere", "$properties": {"Density": 0.28, "Offset": 0.16, "Color": [0.81, 0.89, 0.87], "Decay": [0.47, 0.57, 0.61], "Haze": 1.35, "Glare": 0.15}},
+      "Sunlight": {"$className": "SunRaysEffect", "$properties": {"Intensity": 0.055, "Spread": 0.76}},
+      "Halation": {"$className": "BloomEffect", "$properties": {"Intensity": 0.16, "Size": 27, "Threshold": 1.35}},
+      "Film": {"$className": "ColorCorrectionEffect", "$properties": {"Contrast": 0.07, "Saturation": -0.08, "TintColor": [1, 0.98, 0.93]}},
+      "PortraitFocus": {"$className": "DepthOfFieldEffect", "$properties": {"Enabled": false, "FocusDistance": 40, "InFocusRadius": 36, "FarIntensity": 0.12, "NearIntensity": 0.15}}
+    }
+  }
+}
